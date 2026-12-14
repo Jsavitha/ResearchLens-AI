@@ -42,6 +42,7 @@ ResearchLens AI reduces this effort by providing a focused interface that answer
 Users can:
 
 - Upload one or more PDF files.
+- Upload papers from the top of the research workspace.
 - Use the process button to start text extraction and indexing.
 - Receive a warning if no PDF is selected.
 - See processing and success/error messages.
@@ -118,6 +119,16 @@ The dashboard displays:
 - Number of uploaded research papers
 - Number of indexed text chunks
 - Names of uploaded documents
+
+### 5.8 Welcome Page
+
+The public entry page introduces ResearchLens AI and explains its main capabilities:
+
+- Ask questions about uploaded research papers.
+- Compare methods, datasets, findings, and limitations.
+- Review source passages with paper names and page numbers.
+
+The `Try ResearchLens` button opens the existing research workspace. Visitors do not need an account; they upload their own PDFs after entering the workspace. A Home button returns to the welcome page.
 
 ## 6. System Architecture
 
@@ -197,7 +208,7 @@ The main application file. It contains:
 - Prompt construction
 - Answer generation
 - Streamlit interface
-- Sidebar upload controls
+- Main-page upload controls and research-library sidebar
 - Question-answer tab
 - Paper-comparison tab
 - Research dashboard
@@ -228,21 +239,25 @@ The local Python virtual environment containing installed project dependencies.
 
 ## 10. User Flow
 
-1. The user opens the Streamlit application.
-2. The application checks whether the Gemini API key is configured.
-3. The user uploads one or more PDF papers.
-4. The user selects `Process Research Papers`.
-5. The system extracts text and creates embeddings.
-6. ChromaDB stores the processed document chunks.
-7. The user asks a question or requests a comparison.
-8. The system retrieves relevant chunks.
-9. Gemini creates an evidence-based answer.
-10. The user reviews the answer and source excerpts.
+1. The visitor opens the Streamlit application and sees the welcome page.
+2. The visitor selects `Try it · Upload papers` to enter the research workspace.
+3. The application checks whether the Gemini API key is configured.
+4. The user uploads one or more PDF papers.
+5. The user selects `Process papers`.
+6. The system extracts text and creates embeddings.
+7. ChromaDB stores the processed document chunks.
+8. The user asks a question or requests a comparison.
+9. The system retrieves relevant chunks.
+10. Gemini creates an evidence-based answer.
+11. The user reviews the answer and source excerpts.
 
 ## 11. Current Implementation Status
 
 Completed features:
 
+- Professional welcome page with larger headings, blue-and-black typography, and pastel blue, lavender, and sky feature cards
+- Matching colorful workspace styling, with a highlighted PDF drop area and upload controls at the top
+- Home navigation from the research workspace
 - Streamlit web interface
 - Multi-PDF upload
 - PDF text extraction
